@@ -6,7 +6,7 @@
 <title>
   Module: Minigraph
   
-    &mdash; Documentation by YARD 0.9.44
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
@@ -81,7 +81,7 @@
   <dl>
     <dt>Defined in:</dt>
     <dd>lib/minigraph.rb<span class="defines">,<br>
-  lib/minigraph/ffi.rb,<br> lib/minigraph/version.rb,<br> lib/minigraph/ffi/mappy.rb,<br> lib/minigraph/ffi/constants.rb,<br> lib/minigraph/ffi/functions.rb</span>
+  lib/minigraph/ffi.rb,<br> lib/minigraph/mapper.rb,<br> lib/minigraph/mapping.rb,<br> lib/minigraph/version.rb,<br> lib/minigraph/ffi/mappy.rb,<br> lib/minigraph/ffi/constants.rb,<br> lib/minigraph/ffi/functions.rb</span>
 
 </dd>
   </dl>
@@ -108,7 +108,7 @@ with minigraph. Genome Biol 21, 265 (2020). <a href="https://doi.org/10.1186">ht
     
   
     
-      <strong class="classes">Classes:</strong> <span class='object_link'><a href="Minigraph/Error.html" title="Minigraph::Error (class)">Error</a></span>
+      <strong class="classes">Classes:</strong> <span class='object_link'><a href="Minigraph/Error.html" title="Minigraph::Error (class)">Error</a></span>, <span class='object_link'><a href="Minigraph/Mapper.html" title="Minigraph::Mapper (class)">Mapper</a></span>, <span class='object_link'><a href="Minigraph/Mapping.html" title="Minigraph::Mapping (class)">Mapping</a></span>
     
   
 </p>
@@ -190,7 +190,51 @@ with minigraph. Genome Biol 21, 265 (2020). <a href="https://doi.org/10.1186">ht
   
 
   
-    <span class="summary_desc"><div class='inline'><p>Execute minigraph comannd with given options.</p></div></span>
+    <span class="summary_desc"><div class='inline'><p>Execute minigraph command with given options.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#map-class_method" title="map (class method)">.<strong>map</strong>(target, sequence, name: &quot;query&quot;, **options)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Map one raw sequence and return an array of Mapping objects.</p></div></span>
+  
+</li>
+
+      
+        <li class="public ">
+  <span class="summary_signature">
+    
+      <a href="#map_file-class_method" title="map_file (class method)">.<strong>map_file</strong>(target, query, **options)  &#x21d2; Object </a>
+    
+
+    
+  </span>
+  
+  
+  
+  
+  
+  
+  
+
+  
+    <span class="summary_desc"><div class='inline'><p>Yield hits from a FASTA/FASTQ file, or return a lazy source of hits.</p></div></span>
   
 </li>
 
@@ -306,7 +350,7 @@ with minigraph. Genome Biol 21, 265 (2020). <a href="https://doi.org/10.1186">ht
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>Execute minigraph comannd with given options.</p>
+    <p>Execute minigraph command with given options.</p>
 
   </div>
 </div>
@@ -349,28 +393,28 @@ with minigraph. Genome Biol 21, 265 (2020). <a href="https://doi.org/10.1186">ht
       <pre class="lines">
 
 
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
 54
 55
-56</pre>
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/minigraph.rb', line 38</span>
+      <pre class="code"><span class="info file"># File 'lib/minigraph.rb', line 54</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_execute'>execute</span><span class='lparen'>(</span><span class='op'>*</span><span class='id identifier rubyid_rb_argv'>rb_argv</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_str_ptrs'>str_ptrs</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
@@ -390,6 +434,92 @@ with minigraph. Genome Biol 21, 265 (2020). <a href="https://doi.org/10.1186">ht
   <span class='kw'>end</span>
 
   <span class='const'><span class='object_link'><a href="Minigraph/FFI.html" title="Minigraph::FFI (module)">FFI</a></span></span><span class='period'>.</span><span class='id identifier rubyid_main'>main</span><span class='lparen'>(</span><span class='id identifier rubyid_str_ptrs'>str_ptrs</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span> <span class='op'>-</span> <span class='int'>1</span><span class='comma'>,</span> <span class='id identifier rubyid_argv'>argv</span><span class='rparen'>)</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="map-class_method">
+  
+    .<strong>map</strong>(target, sequence, name: &quot;query&quot;, **options)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Map one raw sequence and return an array of Mapping objects.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+35
+36
+37</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/minigraph.rb', line 35</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='id identifier rubyid_target'>target</span><span class='comma'>,</span> <span class='id identifier rubyid_sequence'>sequence</span><span class='comma'>,</span> <span class='label'>name:</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>query</span><span class='tstring_end'>&quot;</span></span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
+  <span class='const'><span class='object_link'><a href="Minigraph/Mapper.html" title="Minigraph::Mapper (class)">Mapper</a></span></span><span class='period'>.</span><span class='id identifier rubyid_open'><span class='object_link'><a href="Minigraph/Mapper.html#open-class_method" title="Minigraph::Mapper.open (method)">open</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_target'>target</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_mapper'>mapper</span><span class='op'>|</span> <span class='id identifier rubyid_mapper'>mapper</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='id identifier rubyid_sequence'>sequence</span><span class='comma'>,</span> <span class='label'>name:</span> <span class='id identifier rubyid_name'>name</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
+<span class='kw'>end</span></pre>
+    </td>
+  </tr>
+</table>
+</div>
+    
+      <div class="method_details ">
+  <h3 class="signature " id="map_file-class_method">
+  
+    .<strong>map_file</strong>(target, query, **options)  &#x21d2; <tt>Object</tt> 
+  
+
+  
+
+  
+</h3><div class="docstring">
+  <div class="discussion">
+    <p>Yield hits from a FASTA/FASTQ file, or return a lazy source of hits.</p>
+
+  </div>
+</div>
+<div class="tags">
+  
+
+</div><table class="source_code">
+  <tr>
+    <td>
+      <pre class="lines">
+
+
+40
+41
+42
+43
+44
+45
+46</pre>
+    </td>
+    <td>
+      <pre class="code"><span class="info file"># File 'lib/minigraph.rb', line 40</span>
+
+<span class='kw'>def</span> <span class='id identifier rubyid_map_file'>map_file</span><span class='lparen'>(</span><span class='id identifier rubyid_target'>target</span><span class='comma'>,</span> <span class='id identifier rubyid_query'>query</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_enum_for'>enum_for</span><span class='lparen'>(</span><span class='id identifier rubyid___method__'>__method__</span><span class='comma'>,</span> <span class='id identifier rubyid_target'>target</span><span class='comma'>,</span> <span class='id identifier rubyid_query'>query</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span> <span class='kw'>unless</span> <span class='id identifier rubyid_block_given?'>block_given?</span>
+
+  <span class='const'><span class='object_link'><a href="Minigraph/Mapper.html" title="Minigraph::Mapper (class)">Mapper</a></span></span><span class='period'>.</span><span class='id identifier rubyid_open'><span class='object_link'><a href="Minigraph/Mapper.html#open-class_method" title="Minigraph::Mapper.open (method)">open</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_target'>target</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_options'>options</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_mapper'>mapper</span><span class='op'>|</span>
+    <span class='id identifier rubyid_mapper'>mapper</span><span class='period'>.</span><span class='id identifier rubyid_map_file'>map_file</span><span class='lparen'>(</span><span class='id identifier rubyid_query'>query</span><span class='rparen'>)</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_hit'>hit</span><span class='op'>|</span> <span class='kw'>yield</span> <span class='id identifier rubyid_hit'>hit</span> <span class='rbrace'>}</span>
+  <span class='kw'>end</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -436,12 +566,12 @@ with minigraph. Genome Biol 21, 265 (2020). <a href="https://doi.org/10.1186">ht
       <pre class="lines">
 
 
-61
-62
-63</pre>
+77
+78
+79</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/minigraph.rb', line 61</span>
+      <pre class="code"><span class="info file"># File 'lib/minigraph.rb', line 77</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_verbose'>verbose</span>
   <span class='const'><span class='object_link'><a href="Minigraph/FFI.html" title="Minigraph::FFI (module)">FFI</a></span></span><span class='period'>.</span><span class='id identifier rubyid_mg_verbose_level'>mg_verbose_level</span><span class='lparen'>(</span><span class='op'>-</span><span class='int'>1</span><span class='rparen'>)</span>
@@ -509,12 +639,12 @@ with minigraph. Genome Biol 21, 265 (2020). <a href="https://doi.org/10.1186">ht
       <pre class="lines">
 
 
-69
-70
-71</pre>
+85
+86
+87</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/minigraph.rb', line 69</span>
+      <pre class="code"><span class="info file"># File 'lib/minigraph.rb', line 85</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_verbose='>verbose=</span><span class='lparen'>(</span><span class='id identifier rubyid_level'>level</span><span class='rparen'>)</span>
   <span class='const'><span class='object_link'><a href="Minigraph/FFI.html" title="Minigraph::FFI (module)">FFI</a></span></span><span class='period'>.</span><span class='id identifier rubyid_mg_verbose_level'>mg_verbose_level</span><span class='lparen'>(</span><span class='id identifier rubyid_level'>level</span><span class='rparen'>)</span>
@@ -529,9 +659,9 @@ with minigraph. Genome Biol 21, 265 (2020). <a href="https://doi.org/10.1186">ht
 </div>
 
       <div id="footer">
-  Generated on Fri Jun 19 00:29:07 2026 by
+  Generated on Sun Dec 27 06:01:29 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.44 (ruby-4.0.5).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>
