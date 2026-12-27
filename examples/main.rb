@@ -1,24 +1,12 @@
+# frozen_string_literal: true
+
 require "minigraph"
 
-MG = Minigraph
+target, *queries = ARGV
+abort "Usage: ruby examples/main.rb TARGET.fa|TARGET.gfa QUERY.fa [QUERY2.fq.gz ...]" if queries.empty?
 
-n_threads = 4
-
-target = ARGV[0]
-queries = ARGV[1..-1]
-
-opt = MG::FFI::MapOpt.new
-ipt = MG::FFI::IdxOpt.new
-gpt = MG::FFI::GGOpt.new
-
-MG::FFI.mg_opt_set(0, ipt, opt, gpt)
-
-g = MG::FFI.gfa_read(target)
-
-ptr = FFI::MemoryPointer.new(:pointer, queries.length)
-ptrs = queries.map { FFI::MemoryPointer.from_string(_1) }
-ptr.write_array_of_pointer(ptrs)
-
-MG::FFI.mg_map_files(g, 1, ptr, ipt, opt, n_threads)
-
-MG::FFI.gfa_destroy(g)
+Minigraph::Mapper.open(target, threads: 4) do |mapper|
+  queries.each do |query|
+    mapper.map_file(query) { |hit| puts hit }
+  end
+end

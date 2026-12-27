@@ -27,9 +27,25 @@ module Minigraph
 
   # friendlier error message
   autoload :FFI, "minigraph/ffi"
+  autoload :Mapper, "minigraph/mapper"
+  autoload :Mapping, "minigraph/mapping"
 
   class << self
-    # Execute minigraph comannd with given options.
+    # Map one raw sequence and return an array of Mapping objects.
+    def map(target, sequence, name: "query", **options)
+      Mapper.open(target, **options) { |mapper| mapper.map(sequence, name: name) }
+    end
+
+    # Yield hits from a FASTA/FASTQ file, or return a lazy source of hits.
+    def map_file(target, query, **options)
+      return enum_for(__method__, target, query, **options) unless block_given?
+
+      Mapper.open(target, **options) do |mapper|
+        mapper.map_file(query) { |hit| yield hit }
+      end
+    end
+
+    # Execute minigraph command with given options.
     # @overload  execute(arg0,arg1,...)
     # @param [String] arg minigraph command option.
     # @example Get minigraph version

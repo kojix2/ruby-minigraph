@@ -31,15 +31,72 @@ bundle exec rake install
 
 ## Quick Start
 
+Map a FASTA or FASTQ file to a reference FASTA or a GFA graph. The example
+uses files included in a recursive checkout.
+
 ```ruby
 require "minigraph"
 
-Minigraph.execute("--version")
+target = "ext/minigraph/test/MT-human.fa"
+query = "ext/minigraph/test/MT-orangA.fa"
+
+Minigraph.map_file(target, query) do |hit|
+  puts [hit.query_name, hit.path, hit.path_start, hit.path_end, hit.mapq].join("\t")
+end
 ```
 
-## APIs
+`map_file` streams mappings, supports gzip-compressed files and returns an
+Enumerator without a block. Each input record is mapped independently.
+Unmapped queries produce no hits.
 
-Only low-level functions are provided at this time.
+## Mapping sequences
+
+Pass a sequence string to `Minigraph.map` to get an array of
+`Minigraph::Mapping` objects. For many queries against one target, open a
+mapper once to reuse its index.
+
+```ruby
+require "minigraph"
+
+graph = "ext/minigraph/test/MT.gfa"
+reads = "ext/minigraph/test/MT-human.fa"
+sequence = File.readlines(reads).drop(1).map(&:chomp).join[0, 1500]
+
+hits = Minigraph.map(graph, sequence, name: "read1", cigar: true)
+puts hits.first.cigar
+
+Minigraph::Mapper.open(graph, preset: :lr, threads: 4) do |mapper|
+  mapper.map(sequence, name: "read1").each { |hit| puts hit }
+  mapper.map_file(reads).each { |hit| puts hit if hit.primary? }
+end
+```
+
+The block releases native resources even on exceptions. If you use
+`Mapper.new`, call `close` when finished. Use a separate mapper per thread.
+The mapping methods accept these options when creating the index.
+
+| Keyword | Default | Meaning |
+| --- | --- | --- |
+| `preset` | `:lr` | Mapping preset (`:lr`, `:asm`, `:se`, or `:sr`) |
+| `threads` | `1` | Number of threads for indexing |
+| `cigar` | `false` | Compute base-level alignments and include the CIGAR tag |
+| `secondary` | `false` | Include secondary mappings |
+
+A mapping exposes the 12 GAF fields as `query_name`, `query_length`,
+`query_start`, `query_end`, `strand`, `path`, `path_length`, `path_start`,
+`path_end`, `matches`, `block_length`, and `mapq`. Coordinates are zero-based,
+with exclusive ends. Optional fields are available via `tags` (for example,
+`hit.tags["cm"]`), `primary?`, and `cigar`. Use `hit.to_s` for the original
+GAF line without a trailing newline. Mappings remain usable after closing
+the mapper.
+
+From a checkout, run `bundle exec ruby examples/main.rb TARGET QUERY` to
+print GAF for one or more query files.
+
+## Low-level API
+
+The command entry point (`Minigraph.execute("--version")`) and the
+`Minigraph::FFI` bindings remain available.
 
 ```ruby
 require "minigraph"
@@ -49,7 +106,7 @@ MG = Minigraph
 n_threads = 4
 
 target = "ext/minigraph/test/MT-human.fa"
-queries = ["ext/minigraph/test/MT-orangeA.fa"]
+queries = ["ext/minigraph/test/MT-orangA.fa"]
 
 opt = MG::FFI::MapOpt.new
 ipt = MG::FFI::IdxOpt.new
