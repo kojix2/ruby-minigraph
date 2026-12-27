@@ -66,8 +66,11 @@
 <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="The MIT License" /></a>
 <a href="https://zenodo.org/badge/latestdoi/339645970"><img src="https://zenodo.org/badge/339645970.svg" alt="DOI" /></a></p>
 <p>:curly_loop: <a href="https://github.com/lh3/minigraph">minigraph</a> - the sequence-to-graph mapper - for <a href="https://github.com/ruby/ruby">Ruby</a></p>
-<p>:construction: under development</p>
 <h2 id="Installation">Installation</h2>
+<p>The gem includes the minigraph 0.20 sources and builds the native library
+during installation. Install a C compiler, Make, Git and zlib development
+headers first. On Ubuntu, use <code>sudo apt install build-essential git zlib1g-dev</code>.
+On macOS, install the Xcode command line tools.</p>
 <pre class="code sh"><code class="sh">gem install ruby-minigraph
 </code></pre>
 <details>
@@ -185,9 +188,6 @@ print GAF for one or more query files.</p>
 </code></pre>
 <h2 id="Development">Development</h2>
 <pre class="code sh"><code class="sh">git clone --recursive https://github.com/kojix2/ruby-minigraph
-# git clone https://github.com/kojix2/ruby-minigraph
-# cd ruby-minigraph
-# git submodule update -i
 cd ruby-minigraph
 bundle install
 bundle exec rake minigraph:build
@@ -202,7 +202,7 @@ Typo corrections are also welcome.</p>
 <p><a href="https://opensource.org/licenses/MIT">MIT License</a>.</p></div></div>
 
       <div id="footer">
-  Generated on Sun Dec 27 06:01:29 2026 by
+  Generated on Sun Dec 27 06:14:58 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
