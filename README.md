@@ -8,9 +8,12 @@
 
 :curly_loop: [minigraph](https://github.com/lh3/minigraph) - the sequence-to-graph mapper - for [Ruby](https://github.com/ruby/ruby)
 
-:construction: under development
-
 ## Installation
+
+The gem includes the minigraph 0.20 sources and builds the native library
+during installation. Install a C compiler, Make, Git and zlib development
+headers first. On Ubuntu, use `sudo apt install build-essential git zlib1g-dev`.
+On macOS, install the Xcode command line tools.
 
 ```sh
 gem install ruby-minigraph
@@ -129,9 +132,6 @@ MG::FFI.gfa_destroy(g)
 
 ```sh
 git clone --recursive https://github.com/kojix2/ruby-minigraph
-# git clone https://github.com/kojix2/ruby-minigraph
-# cd ruby-minigraph
-# git submodule update -i
 cd ruby-minigraph
 bundle install
 bundle exec rake minigraph:build

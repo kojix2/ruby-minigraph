@@ -18,12 +18,9 @@ namespace :minigraph do
       # Add -fPIC option to Makefile
       sh "git apply ../minigraph.patch"
       sh "cp ../cmappy/cmappy.h ../cmappy/cmappy.c ."
-      # case RbConfig::CONFIG["host_cpu"]
       sh "make"
-      # end
       case RbConfig::CONFIG["host_os"]
       when /mswin|msys|mingw|cygwin|bccwin|wince|emc/
-        warn "windows not supported"
         sh "cc *.o -shared -o #{target_fname} -lm -lz -lpthread"
       when /darwin|mac os/
         sh "clang -dynamiclib -undefined dynamic_lookup -o #{target_fname} *.o -lm -lz -lpthread"

@@ -1,0 +1,33 @@
+name: Release gem
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby
+          bundler-cache: true
+      - name: Check tag and test the packaged gem
+        run: |
+          ruby -r./lib/minigraph/version -e 'abort "Tag does not match gem version" unless ENV.fetch("GITHUB_REF_NAME") == "v#{Minigraph::VERSION}"'
+          bundle exec rake build
+          gem install --no-document pkg/ruby-minigraph-*.gem
+          ruby -rminigraph -e '
+            abort unless "v#{Minigraph::VERSION}" == ENV.fetch("GITHUB_REF_NAME")
+            hit = Minigraph.map_file("ext/minigraph/test/MT-human.fa", "ext/minigraph/test/MT-orangA.fa").first
+            abort unless hit && hit.primary?
+          '
+      - uses: rubygems/release-gem@v1
